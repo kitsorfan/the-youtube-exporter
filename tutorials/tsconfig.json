@@ -1,0 +1,20 @@
+{
+  // The tutorial recorder runs on Node's own TypeScript support (node tutorials/record.mts), so only
+  // erasable syntax is allowed: no enums, no parameter properties, no namespaces. This config is for
+  // editors and for checking:  npm run typecheck  (or npx tsc -p tutorials)
+  "compilerOptions": {
+    "target": "es2023",
+    "lib": ["es2023", "dom", "dom.iterable"],
+    "module": "nodenext",
+    "moduleResolution": "nodenext",
+    "allowImportingTsExtensions": true,
+    "erasableSyntaxOnly": true,
+    "verbatimModuleSyntax": true,
+    "strict": true,
+    "noEmit": true,
+    "skipLibCheck": true,
+    "types": ["node"]
+  },
+  // Also the shared root scripts (npm run setup, npm run doctor), which run the same way.
+  "include": ["**/*.mts", "../scripts/*.mts"]
+}

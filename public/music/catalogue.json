@@ -1,0 +1,96 @@
+{
+  "_comment": "The music beds every video can use, all Kevin MacLeod (incompetech.com), CC BY 4.0: free to use with the credit, which goes on the end card (tutorials) or into the description (episodes). Not in git: `npm run setup` downloads each `source`, evens it to -20 LUFS with a gentle EQ dip around 1.7 kHz (room for the voice) and writes `file` under public/. Because every bed is prepared the same way, one set of levels (`levels`) fits them all. To add a bed: pick a steady one (loudness range under ~10 LU sits well under a voice), add an entry, run `npm run setup`.",
+  "levels": {
+    "_comment": "Gains for a -20 LUFS bed under a -16 LUFS voice: `level` between lines (about -23 LUFS), `underVoice` while the voice speaks (about -29.5 LUFS). The duck takes duckInFrames to go down and duckOutFrames to come back; a silence shorter than bridgeFrames stays ducked, so the music swells only in real pauses.",
+    "level": 0.71,
+    "underVoice": 0.33,
+    "duckInFrames": 14,
+    "duckOutFrames": 24,
+    "bridgeFrames": 30
+  },
+  "beds": {
+    "carefree": {
+      "title": "Carefree",
+      "artist": "Kevin MacLeod",
+      "file": "music/carefree.mp3",
+      "source": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Carefree.mp3",
+      "license": "CC BY 4.0",
+      "credit": "Music: \"Carefree\" by Kevin MacLeod (incompetech.com), licensed under CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
+      "mood": "light, friendly, ukulele; tutorials and cheerful explainers",
+      "usedBy": "the screen tutorials; the career-explainer channel"
+    },
+    "elevator": {
+      "title": "Local Forecast - Elevator",
+      "artist": "Kevin MacLeod",
+      "file": "music/elevator.mp3",
+      "source": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Local%20Forecast%20-%20Elevator.mp3",
+      "license": "CC BY 4.0",
+      "credit": "Music: \"Local Forecast - Elevator\" by Kevin MacLeod (incompetech.com), licensed under CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
+      "mood": "deadpan elevator jazz; office comedy",
+      "usedBy": "the office-comedy channel"
+    },
+    "investigations": {
+      "title": "Investigations",
+      "artist": "Kevin MacLeod",
+      "file": "music/investigations.mp3",
+      "source": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Investigations.mp3",
+      "license": "CC BY 4.0",
+      "credit": "Music: \"Investigations\" by Kevin MacLeod (incompetech.com), licensed under CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
+      "mood": "curious, light suspense",
+      "usedBy": "geopolitics briefings (early)"
+    },
+    "lightless": {
+      "title": "Lightless Dawn",
+      "artist": "Kevin MacLeod",
+      "file": "music/lightless.mp3",
+      "source": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Lightless%20Dawn.mp3",
+      "license": "CC BY 4.0",
+      "credit": "Music: \"Lightless Dawn\" by Kevin MacLeod (incompetech.com), licensed under CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
+      "mood": "slow dark ambient",
+      "usedBy": "geopolitics briefings"
+    },
+    "darkfog": {
+      "title": "Dark Fog",
+      "artist": "Kevin MacLeod",
+      "file": "music/darkfog.mp3",
+      "source": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Dark%20Fog.mp3",
+      "license": "CC BY 4.0",
+      "credit": "Music: \"Dark Fog\" by Kevin MacLeod (incompetech.com), licensed under CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
+      "mood": "dark, heavy",
+      "usedBy": "geopolitics briefings"
+    },
+    "chaos": {
+      "title": "Controlled Chaos",
+      "artist": "Kevin MacLeod",
+      "file": "music/chaos.mp3",
+      "source": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Controlled%20Chaos.mp3",
+      "license": "CC BY 4.0",
+      "credit": "Music: \"Controlled Chaos\" by Kevin MacLeod (incompetech.com), licensed under CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
+      "mood": "suspense: synth drone and percussion; the original fades out at 5:40",
+      "bpm": 80,
+      "usedBy": "geopolitics briefings (the default bed)"
+    },
+    "odyssey": {
+      "title": "Odyssey",
+      "artist": "Kevin MacLeod",
+      "file": "music/odyssey.mp3",
+      "source": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Odyssey.mp3",
+      "license": "CC BY 4.0",
+      "credit": "Music: \"Odyssey\" by Kevin MacLeod (incompetech.com), licensed under CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
+      "mood": "bright, uplifting synths; for a brighter mood",
+      "bpm": 80,
+      "usedBy": "geopolitics briefings, bright mood"
+    },
+    "beautyflow": {
+      "title": "Beauty Flow",
+      "artist": "Kevin MacLeod",
+      "file": "music/beautyflow.mp3",
+      "source": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Beauty%20Flow.mp3",
+      "license": "CC BY 4.0",
+      "credit": "Music: \"Beauty Flow\" by Kevin MacLeod (incompetech.com), licensed under CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
+      "mood": "arpeggiated analog synth, forward and calm; vertical videos",
+      "bpm": 108,
+      "usedBy": "Instagram videos"
+    }
+  }
+}

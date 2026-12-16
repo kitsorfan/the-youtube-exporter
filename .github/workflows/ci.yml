@@ -1,0 +1,56 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  typecheck:
+    name: TypeScript (tutorials and episodes)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+
+  tools:
+    name: Python tools and JSON
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Compile the Python tools
+        run: python -m py_compile voice/*.py tools/*.py
+      - name: Validate JSON (channels, episodes, media credits, music, pronunciations)
+        run: |
+          python - <<'PY'
+          import glob, json, sys
+          files = sorted(set(glob.glob("channels/**/*.json", recursive=True) + ["public/music/catalogue.json", "voice/pronunciations.json"]))
+          bad = 0
+          for f in files:
+              try:
+                  with open(f, encoding="utf-8") as fh:
+                      json.load(fh)
+              except Exception as e:
+                  print(f"::error file={f}::{e}")
+                  bad += 1
+          print(f"{len(files) - bad}/{len(files)} JSON files valid")
+          sys.exit(1 if bad else 0)
+          PY

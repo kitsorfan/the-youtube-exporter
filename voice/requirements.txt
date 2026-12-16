@@ -1,0 +1,15 @@
+# The narration voice, shared by both pipelines (screen tutorials and animated episodes).
+# Python 3.12: kokoro 0.9.x does not install on 3.13 yet. `npm run setup` creates the environment;
+# by hand:
+#   uv venv voice/.venv --python 3.12
+#   uv pip install --python voice/.venv -r voice/requirements.txt
+kokoro>=0.9.4
+misaki[en]>=0.9.4
+soundfile>=0.12
+numpy
+# spaCy English model used by misaki's G2P (pip/uv cannot resolve it by name).
+en_core_web_sm @ https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl
+# Contact sheets and thumbnails (tools/contact_sheet.py).
+pillow
+# Word timings for soundbites: a real voice cut from a public-domain recording, timed by Whisper.
+faster-whisper>=1.2

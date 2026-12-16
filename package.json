@@ -1,0 +1,51 @@
+{
+  "name": "the-youtube-exporter",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Make YouTube videos with an AI narrator that runs on your machine: screen tutorials recorded from a real web app, and animated, narrated episodes rendered from a JSON script.",
+  "author": "Kitsos Orfanopoulos (https://www.kitsorfan.com)",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "setup": "node scripts/setup.mts",
+    "doctor": "node --env-file-if-exists=.env scripts/doctor.mts",
+    "typecheck": "tsc -p tutorials && tsc -p explainers",
+    "tutorial:inspect": "node --env-file-if-exists=.env tutorials/inspect.mts",
+    "tutorial:login": "node --env-file-if-exists=.env tutorials/login.mts",
+    "tutorial:stills": "node --env-file-if-exists=.env tutorials/record.mts --stills",
+    "tutorial:record": "node --env-file-if-exists=.env tutorials/record.mts",
+    "episode:studio": "node explainers/scripts/studio.mjs",
+    "episode:audio": "node explainers/scripts/audio.mjs",
+    "episode:still": "node explainers/scripts/still.mjs",
+    "episode:render": "node explainers/scripts/render.mjs",
+    "episode:check": "node explainers/scripts/check.mjs",
+    "episode:audit": "node explainers/scripts/audit.mjs",
+    "episode:kit": "node explainers/scripts/channel.mjs",
+    "episode:upload": "node --env-file-if-exists=.env explainers/scripts/upload.mjs"
+  },
+  "dependencies": {
+    "@playwright/test": "1.65.1",
+    "@remotion/bundler": "4.0.543",
+    "@remotion/cli": "4.0.543",
+    "@remotion/google-fonts": "4.0.543",
+    "@remotion/layout-utils": "4.0.543",
+    "@remotion/media-utils": "4.0.543",
+    "@remotion/renderer": "4.0.543",
+    "d3-geo": "^3.1.2",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remotion": "4.0.543",
+    "topojson-client": "^3.1.0",
+    "world-atlas": "^2.0.2"
+  },
+  "devDependencies": {
+    "@types/d3-geo": "^3.1.1",
+    "@types/node": "^26.6.6",
+    "@types/react": "^19.0.0",
+    "@types/topojson-client": "^3.1.5",
+    "typescript": "^7.0.2"
+  }
+}

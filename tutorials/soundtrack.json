@@ -1,0 +1,9 @@
+{
+  "voice": {
+    "engine": "kokoro",
+    "name": "af_heart",
+    "speed": 1,
+    "label": "Kokoro “af_heart” (Apache 2.0, made on this machine)"
+  },
+  "music": "carefree"
+}

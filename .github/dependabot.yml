@@ -1,0 +1,16 @@
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      remotion:
+        patterns: ["remotion", "@remotion/*"]
+      other:
+        patterns: ["*"]
+        exclude-patterns: ["remotion", "@remotion/*"]
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
