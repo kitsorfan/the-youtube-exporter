@@ -1,0 +1,53 @@
+{
+  "name": "Example Explainers",
+  "tagline": "How things work, in about a minute.",
+  "handle": "@example-explainers",
+  "language": "en",
+  "kicker": "Example // Explainer",
+  "look": "terminal",
+  "mood": "dark",
+  "brand": {
+    "colors": {
+      "accent": "#2EC4B6",
+      "accentDim": "#1B7F76",
+      "gold": "#FFC24B"
+    },
+    "fonts": {
+      "body": "Inter",
+      "title": "Space Grotesk",
+      "mono": "JetBrains Mono"
+    }
+  },
+  "voice": {
+    "narrator": "am_michael",
+    "speed": 0.9,
+    "pacing": { "clauses": false, "sentence": 0.6, "exclaim": 0.55, "question": 0.7, "ellipsis": 0.95, "lead": 0.2, "tail": 0.55 }
+  },
+  "music": "investigations",
+  "ask": "What should we explain next? Tell us in the comments.",
+  "formats": {
+    "video": { "words": [50, 220], "targetSec": 75 },
+    "short": { "words": [50, 130], "targetSec": 60 },
+    "instagram": { "words": [120, 300], "maxSec": 150 }
+  },
+  "checks": {
+    "requireSources": ["terminal"],
+    "requireFactsAsOf": false
+  },
+  "description": {
+    "footer": ["Example Explainers: how things work, in about a minute."],
+    "aiVoice": "Narration voice is AI-generated (Kokoro TTS). Made with Remotion.",
+    "mapNote": "Map: Natural Earth (public domain).",
+    "analysisNote": "Where the video gives an opinion, it says so.",
+    "ascii": true
+  },
+  "youtube": {
+    "channelTitle": "Example Explainers",
+    "playlist": "Explainers",
+    "shortsPlaylist": "Shorts",
+    "categoryId": "27",
+    "language": "en",
+    "madeForKids": false,
+    "containsSyntheticMedia": false
+  }
+}

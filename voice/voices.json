@@ -1,0 +1,20 @@
+{
+  "_": "Who speaks the cartoon dialogue (a scene's `lines`). `voice` is a Pocket TTS voice (voice/voices.py, used when the optional voice/.venv-voices exists); `kokoro` is the Kokoro voice used without it; `fx` are optional ffmpeg audio filters for both. The narrator is not here: narrator lines use the episode's voice. Changing a part re-records that speaker's lines on the next `npm run episode:audio`.",
+  "you": { "voice": "stuart_bell", "kokoro": "am_liam" },
+  "priya": { "voice": "eve", "kokoro": "af_bella" },
+  "sam": { "voice": "george", "kokoro": "bm_george" },
+  "parrot": {
+    "_": "Sam's voice (a parrot copies the person it lives with), pitched up, nasal and a little warbly.",
+    "voice": "george",
+    "kokoro": "bm_george",
+    "fx": "rubberband=pitch=1.62:tempo=0.9:pitchq=quality,highpass=f=360,equalizer=f=2600:t=q:w=1.2:g=7,vibrato=f=11:d=0.12"
+  },
+  "greg": { "voice": "charles", "kokoro": "am_eric" },
+  "kevin": { "voice": "michael", "kokoro": "am_puck" },
+  "brenda": { "voice": "vera", "kokoro": "bf_emma" },
+  "leon": { "voice": "peter_yearsley", "kokoro": "bm_lewis" },
+  "dave": { "voice": "paul", "kokoro": "am_adam" },
+  "coach": { "voice": "mary", "kokoro": "af_nicole" },
+  "diplomat": { "voice": "charles", "kokoro": "bm_daniel" },
+  "soldier": { "voice": "paul", "kokoro": "am_onyx" }
+}

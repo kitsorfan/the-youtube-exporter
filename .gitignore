@@ -12,6 +12,8 @@ public/sfx/*.wav
 
 # The voice's Python environment and caches (Kokoro, ~2 GB with torch): `npm run setup`.
 voice/.venv/
+# The optional character-voice environment (Pocket TTS, for dialogue): see voice/voices.py.
+voice/.venv-voices/
 __pycache__/
 *.pyc
 

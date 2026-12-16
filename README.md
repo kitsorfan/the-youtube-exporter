@@ -79,13 +79,13 @@ The tutorial lands in `out/tutorials/_selftest/smoke/`, the episode in `out/epis
 | `npm run tutorial:record -- <product>/<video>` | The MP4, `.srt`, `.vtt` and voice-over script. |
 | **Episodes** | [explainers/README.md](explainers/README.md) |
 | `npm run episode:audio -- <channel>/<id>` | Speaks the narration and times every word (cached). |
-| `npm run episode:still -- <channel>/<id> all --beats` | One PNG per picture, for review. |
+| `npm run episode:still -- <channel>/<id> all --beats --sheet` | One PNG per picture and a contact sheet, for review. |
 | `npm run episode:check` | Definition of done for every episode: audio fresh, media licensed, lengths, limits. |
 | `npm run episode:audit -- <channel>/<id>` | Cue misses, short beats, caption overflow, guessed pronunciations. |
 | `npm run episode:render -- <channel>/<id> [--draft]` | The MP4 and its description. A publish render refuses while a check fails. |
-| `npm run episode:kit` | Channel art, and per episode the thumbnail, description and upload notes. |
-| `npm run episode:upload -- <channel> [--dry]` | Uploads the next episode to YouTube (Data API). |
-| `npm run episode:studio` | Remotion Studio, to scrub through episodes live. |
+| `npm run episode:kit -- <channel>` | Channel art, and per episode the thumbnail, description and upload notes. |
+| `npm run episode:upload -- <channel> [--dry]` | Uploads the next episode to YouTube (Data API). Once per channel: `-- <channel> auth`. |
+| `npm run episode:studio` | Remotion Studio, to scrub through every channel's episodes (build their audio first). |
 
 ## With Claude Code
 

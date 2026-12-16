@@ -1,0 +1,136 @@
+{
+  "id": "ep01",
+  "slug": "script-to-video",
+  "title": "How a Text File Becomes a Finished Video",
+  "hook": "You write a script. Your computer does the rest: the voice, the pictures, the music and the edit.\nThis is how the toolkit behind this channel turns one text file into a finished video.",
+  "ask": "What would you explain in sixty seconds? Tell us in the comments.",
+  "factsAsOf": "2026-12-16",
+  "tags": ["explainer", "text to video", "AI narration", "Remotion", "Kokoro TTS", "video automation", "how it works"],
+  "hashtags": ["Explainer", "TextToVideo", "HowItWorks"],
+  "thumbnail": {
+    "text": "Script\nto *Video*",
+    "sub": "One text file in",
+    "art": "globe",
+    "regions": [
+      { "names": ["@europe"], "tone": "violet" },
+      { "names": ["@americas"], "tone": "blue" },
+      { "names": ["@eastAsia"], "tone": "gold" }
+    ]
+  },
+  "sources": [
+    { "title": "Kokoro-82M, the open text-to-speech model (model card)", "url": "https://huggingface.co/hexgrad/Kokoro-82M" },
+    { "title": "Marshall McLuhan, Understanding Media: The Extensions of Man (1964), chapter 1", "url": "https://en.wikipedia.org/wiki/The_medium_is_the_message" },
+    { "title": "Natural Earth, public-domain map data", "url": "https://www.naturalearthdata.com/" },
+    { "title": "Remotion, video in React (documentation)", "url": "https://www.remotion.dev/docs/" }
+  ],
+  "scenes": [
+    {
+      "id": "s01",
+      "chapter": "The idea",
+      "narration": "You write a script. Your computer does the rest. || This whole video, the voice, the pictures and the music, was made from one text file.",
+      "beats": [
+        {
+          "set": "grid",
+          "widget": { "kind": "title", "title": "Script to Video", "sub": "One text file. One finished video." }
+        },
+        {
+          "cue": "This whole video",
+          "widget": {
+            "kind": "log",
+            "title": "script-to-video.json",
+            "lines": ["scenes ........ 4", "beats ......... 10", "voice ......... am_michael @ 0.9", "music ......... investigations", "render ........ 1920x1080, 30 fps"]
+          },
+          "sfx": ["typing"]
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "chapter": "The voice",
+      "narration": "The narrator is Kokoro, an open speech model with eighty-two million parameters. It runs on your own computer, wherever you are. || Every word gets a time stamp, and the pictures follow the words.",
+      "beats": [
+        {
+          "set": "void",
+          "widget": { "kind": "stat", "value": "82,000,000", "label": "parameters", "sub": "Kokoro, an open text-to-speech model", "tone": "teal" }
+        },
+        {
+          "cue": "It runs on your own",
+          "set": "grid",
+          "widget": {
+            "kind": "globe",
+            "title": "Runs offline, anywhere",
+            "spin": 1,
+            "regions": [{ "names": ["@europe"], "tone": "violet" }, { "names": ["@americas"], "tone": "blue" }, { "names": ["@eastAsia"], "tone": "gold" }]
+          }
+        },
+        {
+          "cue": "Every word",
+          "widget": {
+            "kind": "log",
+            "title": "s02.words.json",
+            "lines": ["\"Every\"  0.21 - 0.43 s", "\"word\"   0.43 - 0.70 s", "\"gets\"   0.70 - 0.92 s", "\"a\"      0.92 - 0.98 s", "\"time\"   0.98 - 1.24 s", "\"stamp\"  1.24 - 1.66 s"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "chapter": "The pictures",
+      "narration": "Each scene is a list of beats. A beat can light up a map, count a number, or compare a few bars. || Or quote someone exactly. As one media scholar put it: the medium is the message.",
+      "beats": [
+        {
+          "set": "grid",
+          "widget": {
+            "kind": "map",
+            "title": "A beat: light up a map",
+            "from": "world",
+            "focus": "world",
+            "regions": [
+              { "names": ["@americas"], "tone": "blue", "label": "Americas", "at": [-95, 40] },
+              { "names": ["@europe"], "tone": "violet", "label": "Europe", "at": [15, 52] },
+              { "names": ["@eastAsia"], "tone": "gold", "label": "East Asia", "at": [118, 30] }
+            ]
+          }
+        },
+        {
+          "cue": "compare a few bars",
+          "widget": {
+            "kind": "bars",
+            "title": "This video, by the numbers",
+            "bars": [
+              { "label": "Scenes", "value": 4 },
+              { "label": "Beats", "value": 10, "tone": "teal" },
+              { "label": "Text files", "value": 1, "tone": "gold" }
+            ]
+          }
+        },
+        {
+          "cue": "As one media scholar",
+          "set": "void",
+          "widget": { "kind": "quote", "text": "The medium is the message.", "who": "Marshall McLuhan", "when": "1964", "tone": "blue" }
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "chapter": "Your turn",
+      "holdSec": 3,
+      "narration": "Then you check it, look at every frame, and render. || What would you explain in sixty seconds?",
+      "beats": [
+        {
+          "set": "grid",
+          "widget": {
+            "kind": "list",
+            "title": "From script to upload",
+            "style": "check",
+            "items": ["Write the script", "Build the voice", "Check and audit", "Look at the stills", "Render and upload"]
+          }
+        },
+        {
+          "cue": "What would you explain",
+          "widget": { "kind": "endcard", "ask": "What would you explain?" }
+        }
+      ]
+    }
+  ]
+}

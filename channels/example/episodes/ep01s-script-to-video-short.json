@@ -1,0 +1,70 @@
+{
+  "id": "ep01s",
+  "format": "short",
+  "parent": "ep01",
+  "slug": "script-to-video-short",
+  "title": "One text file in, one finished video out",
+  "hook": "One text file in, one finished video out: an open voice model reads the script on your own computer, and the pictures follow its words.",
+  "ask": "What would you explain in a minute? Tell us in the comments.",
+  "factsAsOf": "2026-12-16",
+  "tags": ["explainer", "text to video", "AI narration", "shorts"],
+  "hashtags": ["Shorts", "Explainer", "TextToVideo"],
+  "thumbnail": {
+    "text": "Script\nto *Video*",
+    "sub": "In one minute",
+    "art": "globe",
+    "regions": [{ "names": ["@europe"], "tone": "violet" }, { "names": ["@americas"], "tone": "blue" }]
+  },
+  "sources": [
+    { "title": "Kokoro-82M, the open text-to-speech model (model card)", "url": "https://huggingface.co/hexgrad/Kokoro-82M" },
+    { "title": "Natural Earth, public-domain map data", "url": "https://www.naturalearthdata.com/" }
+  ],
+  "scenes": [
+    {
+      "id": "s01",
+      "narration": "One text file in. One finished video out. || You write the scenes. An open voice model reads them on your own computer, and times every word.",
+      "beats": [
+        {
+          "set": "grid",
+          "widget": { "kind": "title", "title": "Script to Video", "sub": "One file in. One video out." }
+        },
+        {
+          "cue": "You write the scenes",
+          "widget": {
+            "kind": "log",
+            "title": "the-script.json",
+            "lines": ["scene s01: 3 beats", "scene s02: 3 beats", "voice: am_michael"]
+          }
+        },
+        {
+          "cue": "An open voice model",
+          "widget": { "kind": "stat", "value": "82M", "label": "parameters", "sub": "an open speech model", "tone": "teal", "count": false }
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "holdSec": 2,
+      "narration": "The pictures follow those words: a map, a number, a chart. || Then you check every frame, and render. || What would you explain in a minute?",
+      "beats": [
+        {
+          "set": "grid",
+          "widget": {
+            "kind": "globe",
+            "title": "A beat: a globe",
+            "spin": 1,
+            "regions": [{ "names": ["@europe"], "tone": "violet" }, { "names": ["@americas"], "tone": "blue" }]
+          }
+        },
+        {
+          "cue": "Then you check",
+          "widget": { "kind": "list", "title": "Before upload", "style": "check", "items": ["Check", "Look at the stills", "Render"] }
+        },
+        {
+          "cue": "What would you explain",
+          "widget": { "kind": "endcard", "ask": "What would you explain?" }
+        }
+      ]
+    }
+  ]
+}

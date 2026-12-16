@@ -18,7 +18,7 @@
     "tutorial:stills": "node --env-file-if-exists=.env tutorials/record.mts --stills",
     "tutorial:record": "node --env-file-if-exists=.env tutorials/record.mts",
     "episode:studio": "node explainers/scripts/studio.mjs",
-    "episode:audio": "node explainers/scripts/audio.mjs",
+    "episode:audio": "node --env-file-if-exists=.env explainers/scripts/audio.mjs",
     "episode:still": "node explainers/scripts/still.mjs",
     "episode:render": "node explainers/scripts/render.mjs",
     "episode:check": "node explainers/scripts/check.mjs",

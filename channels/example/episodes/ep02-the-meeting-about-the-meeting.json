@@ -1,0 +1,99 @@
+{
+  "id": "ep02",
+  "slug": "the-meeting-about-the-meeting",
+  "look": "cel",
+  "title": "The Meeting About the Meeting",
+  "hook": "Monday, nine a.m. Greg calls a quick sync. By noon, the quick sync has a meeting of its own.\nA thirty-second cartoon from the example channel: a fictional office, fictional people.",
+  "ask": "What is the longest meeting you ever sat through? Tell us in the comments.",
+  "music": "elevator",
+  "tags": ["office humor", "meetings", "cartoon", "animation", "work life"],
+  "hashtags": ["OfficeHumor", "Meetings"],
+  "thumbnail": {
+    "text": "The Meeting\nAbout the *Meeting*",
+    "set": "meeting",
+    "cast": ["greg:point:smug@700*1.15>", "priya:facepalm:tired@1250*1.15<"],
+    "notes": [{ "text": "QUICK SYNC?", "x": 700, "y": 420, "size": 54 }],
+    "chip": "3RD TODAY"
+  },
+  "scenes": [
+    {
+      "id": "s01",
+      "day": { "label": "MONDAY", "sub": "9:00 AM" },
+      "lines": [
+        { "who": "narrator", "text": "Monday, nine a.m. Greg has called a quick sync." },
+        { "who": "greg", "text": "Quick sync, everyone?" },
+        { "who": "priya", "text": "Is this about the last sync?" },
+        { "who": "greg", "text": "Yes.", "pause": 0.6 },
+        { "who": "narrator", "text": "It is the third one today." }
+      ],
+      "beats": [
+        {
+          "set": "meeting",
+          "setText": "QUICK SYNC",
+          "cast": ["greg:point:happy@520>", "priya:sit:neutral@960+chair<", "kevin:sit:bored@1300+chair<"]
+        },
+        {
+          "cue": "Quick sync, everyone",
+          "keep": true,
+          "camera": "medium:greg",
+          "cast": ["greg:talk:happy@520>", "priya:sit:neutral@960+chair<", "kevin:sit:bored@1300+chair<"]
+        },
+        {
+          "cue": "Is this about",
+          "keep": true,
+          "camera": "two:greg,priya",
+          "cast": ["greg:stand:happy@520>", "priya:talk:tired@960+chair<", "kevin:sit:bored@1300+chair<"]
+        },
+        {
+          "cue": "third one",
+          "keep": true,
+          "camera": "wide",
+          "cast": ["greg:stand:grin@520>", "priya:facepalm:tired@960+chair<", "kevin:sleep:sleep@1300+chair<"],
+          "notes": ["SYNC #3@960,260"],
+          "fx": "zzz"
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "day": { "label": "MONDAY", "sub": "12:00 PM" },
+      "lines": [
+        { "who": "narrator", "text": "By noon, the sync has a meeting of its own." },
+        { "who": "kevin", "text": "Should we schedule a pre-sync?" },
+        { "who": "narrator", "text": "Nobody says no." }
+      ],
+      "beats": [
+        {
+          "set": "meeting",
+          "setText": "PRE-SYNC PLANNING",
+          "cast": ["greg:present:happy@460>", "priya:sit:tired@860+chair<", "kevin:sit:neutral@1160+chair<", "brenda:sit:bored@1460+chair<"],
+          "widget": { "kind": "slide", "title": "AGENDA", "bullets": ["Plan the pre-sync", "Sync about the sync", "Book the next sync"], "footer": "MEETING 4 OF 9 TODAY" }
+        },
+        {
+          "cue": "Should we schedule",
+          "keep": true,
+          "camera": "close:kevin",
+          "cast": ["greg:present:happy@460>", "priya:sit:tired@860+chair<", "kevin:talk:happy@1160+chair<", "brenda:sit:bored@1460+chair<"]
+        },
+        {
+          "cue": "Nobody says no",
+          "keep": true,
+          "camera": "wide+pull",
+          "cast": ["greg:clap:grin@460>", "priya:slump:dead@860+chair<", "kevin:clap:happy@1160+chair<", "brenda:sit:shock@1460+chair<"]
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "holdSec": 3,
+      "narration": "What is the longest meeting you ever sat through?",
+      "beats": [
+        {
+          "set": "meeting",
+          "setText": "",
+          "widget": { "kind": "endcard", "ask": "Longest meeting ever?" }
+        }
+      ]
+    }
+  ]
+}

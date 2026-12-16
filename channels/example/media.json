@@ -1,0 +1,3 @@
+{
+  "_": "Licences of the pictures and clips this channel uses, by their path under public/ (\"media/example/photo.jpg\"). tools/fetch_commons.py --channel=example adds entries; npm run episode:check blocks any file used without one. Allowed: public domain, CC0, CC BY. The demo episodes use no third-party media, so this list is empty."
+}

@@ -52,7 +52,7 @@ def apply_pronunciations(text: str, mapping: dict[str, str]) -> str:
     """Rewrite whole-word matches as misaki inline overrides: [word](/phonemes/).
 
     Matching is case-insensitive ("Kokoro" also matches "kokoro") and whole-word only, so an entry for
-    "Voc" does not touch "Vocatorium". Text already inside [..](..) markup is left alone.
+    "Kit" does not touch "Kitchen". Text already inside [..](..) markup is left alone.
     """
     if not mapping:
         return text

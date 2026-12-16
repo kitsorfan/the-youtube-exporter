@@ -33,14 +33,16 @@ npm run tutorial:record  -- _selftest/smoke                   # checks the toolc
 npm run episode:audio  -- <channel>/<id>        # Kokoro narration + word timings (cached by hash)
 npm run episode:check                           # definition of done for every episode
 npm run episode:audit  -- <channel>/<id>        # cue misses, short beats, caption overflow, pronunciations
-npm run episode:still  -- <channel>/<id> all --beats   # one PNG per beat
+npm run episode:still  -- <channel>/<id> all --beats --sheet   # one PNG per beat + a contact sheet
 npm run episode:render -- <channel>/<id> --draft       # draft MP4 (DRAFT badge); without --draft: publish
-npm run episode:kit                             # channel art + thumbnail, description, upload.md per episode
+npm run episode:kit    -- <channel>              # channel art + thumbnail, description, upload.md per episode
 npm run episode:upload -- <channel> --dry       # what would be uploaded next, with its checks
+npm run episode:upload -- <channel> auth        # once per channel: sign in to its YouTube account
 npm run episode:studio                          # Remotion Studio
 ```
 
-A bare id works when only one channel or product has it.
+Episodes are `<channel>/<id>`, `<channel>/all` or `all`; tutorials are `<product>/<video>`. A bare id
+works when only one channel or product has it. Remotion composition ids are `<channel>-<id>`.
 
 ## Hard rules
 
@@ -78,12 +80,15 @@ A bare id works when only one channel or product has it.
   `lib/director.mts`), `products/<id>/` (profile + `videos/*.mts`), `briefs/`, `soundtrack.json`.
   Runs on Node's built-in TypeScript: erasable syntax only (no enums, parameter properties or
   namespaces).
-- `explainers/`: `src/` (compositions, widgets, stage, captions, theme from the channel's brand),
-  `scripts/` (one per `episode:*` command, shared helpers in `scripts/lib.mjs`).
+- `explainers/`: `src/` (compositions, widgets, stage, captions; the channel's brand is applied per
+  composition by `applyBrand`; channels and episodes are found automatically, no registry to edit),
+  `scripts/` (one per `episode:*` command, shared helpers in `scripts/lib.mjs`), `remotion.config.js`.
 - `channels/<id>/`: `channel.json`, `SERIES.md` (the bible: read it before writing an episode),
   `episodes/<id>-<slug>.json`, `media.json`, `uploads.json`. `channels/example/` is the demo.
 - `voice/`: `tts.py` (Kokoro, pacing, pronunciations), `align.py` (word timings), `build_audio.py`
-  (episodes), `line_server.py` (tutorials), `pronunciations.json`. Python 3.12 in `voice/.venv`.
+  (episodes), `line_server.py` (tutorials), `pronunciations.json`, `voices.json` + `voices.py`
+  (characters' voices in dialogue; Pocket TTS in the optional `voice/.venv-voices`, else Kokoro).
+  Python 3.12 in `voice/.venv`.
 - `public/`: `music/catalogue.json` (the beds; mp3s fetched by setup), `sfx/`, `media/<channel>/`,
   `audio/` (generated).
 - `tools/`: `fetch_commons.py`, `contact_sheet.py`, `make_sfx.py`.
