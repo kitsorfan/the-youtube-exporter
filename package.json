@@ -27,7 +27,7 @@
     "episode:upload": "node --env-file-if-exists=.env explainers/scripts/upload.mjs"
   },
   "dependencies": {
-    "@playwright/test": "1.65.1",
+    "@playwright/test": "1.66.1",
     "@remotion/bundler": "4.0.543",
     "@remotion/cli": "4.0.543",
     "@remotion/google-fonts": "4.0.543",
@@ -46,6 +46,6 @@
     "@types/node": "^26.6.6",
     "@types/react": "^19.0.0",
     "@types/topojson-client": "^3.1.5",
-    "typescript": "^7.0.2"
+    "typescript": "^7.1.2"
   }
 }
